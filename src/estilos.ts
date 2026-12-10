@@ -196,4 +196,28 @@ th { color: var(--texto-suave); font-size: 0.85rem; font-weight: 600; }
   padding-top: 0.5rem;
   border-top: 1px solid var(--borde);
 }
+
+img, video { max-width: 100%; height: auto; }
+td, th, dt, dd, p, li { overflow-wrap: anywhere; }
+
+@media (max-width: 600px) {
+  :root { --espacio: 1rem; }
+  h1 { font-size: 1.75rem; }
+  h2 { font-size: 1.3rem; }
+  .cabecera, .pie {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem var(--espacio);
+  }
+  .cabecera nav { flex-wrap: wrap; gap: 0.5rem 1rem; }
+  main { padding: 1.5rem var(--espacio); }
+  .pie { margin-top: 2rem; }
+  .rejilla { grid-template-columns: 1fr; }
+  .tarjeta:hover { transform: none; }
+  .formulario-compra { flex-direction: column; align-items: stretch; }
+  .formulario-compra input[type="number"] { width: 100%; }
+  button, .boton { width: 100%; text-align: center; }
+  .tabla-carrito th, .tabla-carrito td { padding: 0.6rem 0.5rem; font-size: 0.95rem; }
+  .totales { padding: 1rem; }
+}
 `;
