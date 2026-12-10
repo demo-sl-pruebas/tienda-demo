@@ -34,4 +34,14 @@ describe('páginas', () => {
     expect(html).toContain('Jarrón alto Cal');
     expect(html).toContain('53,95 €');
   });
+
+  test('la hoja de estilos se sirve como CSS con las variables de la paleta', async () => {
+    const res = await crearApp(bdDePrueba()).request('/estilos.css');
+    const css = await res.text();
+    expect(res.status).toBe(200);
+    expect(res.headers.get('Content-Type')).toContain('text/css');
+    for (const variable of ['--fondo', '--texto', '--acento', '--borde', '--aviso']) {
+      expect(css).toContain(variable);
+    }
+  });
 });
