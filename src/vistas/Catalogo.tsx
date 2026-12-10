@@ -7,7 +7,9 @@ export function Catalogo({ productos }: { productos: Producto[] }) {
     <Plantilla titulo="Catálogo">
       <h1>Catálogo</h1>
       {productos.length === 0 ? (
-        <p>Todavía no hay productos. Ejecuta «bun run db:seed» para cargar los de ejemplo.</p>
+        <p class="vacio">
+          Todavía no hay productos. Ejecuta «bun run db:seed» para cargar los de ejemplo.
+        </p>
       ) : (
         <ul class="rejilla">
           {productos.map((p) => (

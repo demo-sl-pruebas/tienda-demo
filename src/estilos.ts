@@ -151,11 +151,49 @@ table { width: 100%; border-collapse: collapse; margin-bottom: var(--espacio); }
 th, td { padding: 0.75rem 0.5rem; text-align: left; border-bottom: 1px solid var(--borde); }
 th { color: var(--texto-suave); font-size: 0.85rem; font-weight: 600; }
 
-.totales {
-  margin: 0;
+.tarjeta { transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.tarjeta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 4px rgba(59, 47, 42, 0.08), 0 10px 24px rgba(59, 47, 42, 0.1);
+}
+.vacio { color: var(--texto-suave); }
+
+.ficha { max-width: 640px; }
+.ficha .descripcion { font-size: 1.1rem; color: var(--texto-suave); }
+.precio-grande { font-size: 1.6rem; margin-bottom: var(--espacio); }
+.formulario-compra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
   padding: 1.25rem;
   background: var(--superficie);
   border: 1px solid var(--borde);
   border-radius: var(--radio);
+}
+
+.tabla-carrito { background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); }
+.tabla-carrito th, .tabla-carrito td { padding: 0.85rem 1rem; }
+.tabla-carrito tbody tr:last-child td { border-bottom: 0; }
+.tabla-carrito .numero { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.totales {
+  margin: 0;
+  padding: 1.25rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem 1rem;
+  background: var(--superficie-suave);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+}
+.totales dt { color: var(--texto-suave); }
+.totales dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.totales dt:last-of-type, .totales dd[data-total] {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--texto);
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--borde);
 }
 `;

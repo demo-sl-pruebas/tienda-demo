@@ -8,22 +8,26 @@ export function PaginaCarrito({ lineas, totales }: { lineas: LineaCarrito[]; tot
     <Plantilla titulo="Carrito">
       <h1>Tu carrito</h1>
       {lineas.length === 0 ? (
-        <p>El carrito está vacío.</p>
+        <p class="vacio">El carrito está vacío.</p>
       ) : (
-        <table>
+        <table class="tabla-carrito">
           <thead>
             <tr>
               <th scope="col">Producto</th>
-              <th scope="col">Cantidad</th>
-              <th scope="col">Importe</th>
+              <th scope="col" class="numero">
+                Cantidad
+              </th>
+              <th scope="col" class="numero">
+                Importe
+              </th>
             </tr>
           </thead>
           <tbody>
             {lineas.map((l) => (
               <tr>
                 <td>{l.producto.nombre}</td>
-                <td>{l.cantidad}</td>
-                <td>{formatearPrecio(l.producto.precioCentimos * l.cantidad)}</td>
+                <td class="numero">{l.cantidad}</td>
+                <td class="numero">{formatearPrecio(l.producto.precioCentimos * l.cantidad)}</td>
               </tr>
             ))}
           </tbody>
